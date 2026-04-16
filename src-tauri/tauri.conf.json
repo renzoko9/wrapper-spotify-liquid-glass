@@ -1,0 +1,30 @@
+{
+  "$schema": "https://raw.githubusercontent.com/niccolopaganini/tauri-v2-schema/main/tauri.conf.json",
+  "productName": "Spotify Liquid Glass",
+  "version": "0.1.0",
+  "identifier": "com.spotify-liquid-glass.app",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist",
+    "devUrl": "http://127.0.0.1:5173"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "Spotify Liquid Glass",
+        "width": 396,
+        "height": 536,
+        "resizable": false,
+        "decorations": false,
+        "transparent": true,
+        "alwaysOnTop": true,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  }
+}
