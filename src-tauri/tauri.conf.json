@@ -14,13 +14,14 @@
     "windows": [
       {
         "title": "Spotify Liquid Glass",
-        "width": 396,
-        "height": 536,
+        "width": 380,
+        "height": 520,
         "resizable": false,
         "decorations": false,
         "transparent": true,
         "alwaysOnTop": true,
-        "center": true
+        "center": true,
+        "shadow": false
       }
     ],
     "security": {

@@ -45,13 +45,6 @@ export interface SpotifyPlaybackState {
   timestamp: number;
 }
 
-export interface SpotifyCurrentlyPlaying {
-  is_playing: boolean;
-  item: SpotifyTrack | null;
-  progress_ms: number | null;
-  timestamp: number;
-}
-
 export interface SpotifyUserProfile {
   id: string;
   display_name: string | null;

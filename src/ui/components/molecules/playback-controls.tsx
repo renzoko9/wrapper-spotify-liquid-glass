@@ -1,4 +1,3 @@
-import { GlassButton } from "@/ui/components/atoms/glass-button";
 import { Icon } from "@/ui/components/atoms/icon";
 
 interface PlaybackControlsProps {
@@ -25,54 +24,41 @@ export function PlaybackControls({
   const repeatIcon = repeatState === "track" ? "repeat-one" : "repeat-off";
 
   return (
-    <div className="flex items-center justify-center gap-2 px-5">
-      <GlassButton
-        variant="icon"
-        size="sm"
-        active={shuffleState}
+    <div className="relative z-10 flex items-center justify-between px-7 py-1">
+      <button
         onClick={onShuffleToggle}
-        aria-label="Shuffle"
+        className={`transition-all duration-200 ${shuffleState ? "text-glass-accent" : "text-[#ffffff50] hover:text-[#ffffffd0]"}`}
       >
         <Icon name="shuffle" size={18} />
-      </GlassButton>
+      </button>
 
-      <GlassButton
-        variant="icon"
-        size="md"
+      <button
         onClick={onPrevious}
-        aria-label="Previous"
+        className="text-[#ffffffe8] transition-all duration-200 hover:scale-110 active:scale-95"
       >
-        <Icon name="skip-previous" size={22} />
-      </GlassButton>
+        <Icon name="skip-previous" size={24} />
+      </button>
 
-      <GlassButton
-        variant="primary"
-        size="lg"
+      <button
         onClick={onPlayPause}
-        className="rounded-full"
-        aria-label={isPlaying ? "Pause" : "Play"}
+        className="glass-pill flex h-14 w-14 items-center justify-center rounded-full shadow-[0_6px_20px_rgba(0,0,0,0.15)] transition-all duration-200 hover:scale-105 active:scale-95"
       >
         <Icon name={isPlaying ? "pause" : "play"} size={28} />
-      </GlassButton>
+      </button>
 
-      <GlassButton
-        variant="icon"
-        size="md"
+      <button
         onClick={onNext}
-        aria-label="Next"
+        className="text-[#ffffffe8] transition-all duration-200 hover:scale-110 active:scale-95"
       >
-        <Icon name="skip-next" size={22} />
-      </GlassButton>
+        <Icon name="skip-next" size={24} />
+      </button>
 
-      <GlassButton
-        variant="icon"
-        size="sm"
-        active={repeatState !== "off"}
+      <button
         onClick={onRepeatToggle}
-        aria-label="Repeat"
+        className={`transition-all duration-200 ${repeatState !== "off" ? "text-glass-accent" : "text-[#ffffff50] hover:text-[#ffffffd0]"}`}
       >
         <Icon name={repeatIcon} size={18} />
-      </GlassButton>
+      </button>
     </div>
   );
 }

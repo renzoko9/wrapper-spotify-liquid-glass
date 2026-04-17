@@ -1,6 +1,9 @@
 import type { SpotifyPlaybackState } from "@/core/dto/spotify.dto";
 import { Icon } from "@/ui/components/atoms/icon";
 import { ProgressBar } from "@/ui/components/atoms/progress-bar";
+import { PlaybackControls } from "@/ui/components/molecules/playback-controls";
+import { TrackInfo } from "@/ui/components/molecules/track-info";
+import { VolumeControl } from "@/ui/components/molecules/volume-control";
 
 interface PlayerWidgetProps {
   playbackState: SpotifyPlaybackState;
@@ -36,19 +39,10 @@ export function PlayerWidget({
   const currentMs = progress_ms ?? 0;
   const albumArt = item?.album.images[0]?.url;
   const artistNames = item?.artists.map((a) => a.name).join(", ") ?? "";
-  const repeatIcon = repeat_state === "track" ? "repeat-one" : "repeat-off";
   const volume = device.volume_percent ?? 50;
 
   return (
     <div className="flex h-full flex-col">
-      {/* Album art blurred background */}
-      {albumArt && (
-        <div
-          className="album-bg"
-          style={{ backgroundImage: `url(${albumArt})` }}
-        />
-      )}
-
       {/* Album art + ambient glow */}
       <div className="relative z-10 flex justify-center px-6 pt-1 pb-4">
         <div className="relative">
@@ -68,75 +62,32 @@ export function PlayerWidget({
         </div>
       </div>
 
-      {/* Track info */}
-      <div className="relative z-10 px-7 pb-3 text-center">
-        <p className="truncate text-base font-semibold text-[#ffffffe8]">
-          {item?.name ?? "Sin reproducir"}
-        </p>
-        <p className="mt-0.5 truncate text-[13px] text-[#ffffffa0]">
-          {artistNames}
-        </p>
-      </div>
+      <TrackInfo
+        name={item?.name ?? "Sin reproducir"}
+        artists={artistNames}
+      />
 
       {/* Progress */}
-      <div className="relative z-10 flex flex-col gap-[6px] px-7 pt-3">
-        <ProgressBar value={currentMs} max={durationMs} onChange={onSeek} />
-        <div className="flex justify-between text-[10px] text-[#ffffff60]">
-          <span>{formatTime(currentMs)}</span>
-          <span>{formatTime(durationMs)}</span>
-        </div>
-      </div>
-
-      {/* Controls */}
-      <div className="relative z-10 flex items-center justify-between px-7 py-1">
-        <button
-          onClick={onShuffleToggle}
-          className={`transition-all duration-200 ${shuffle_state ? "text-glass-accent" : "text-[#ffffff50] hover:text-[#ffffffd0]"}`}
-        >
-          <Icon name="shuffle" size={18} />
-        </button>
-
-        <button
-          onClick={onPrevious}
-          className="text-[#ffffffe8] transition-all duration-200 hover:scale-110 active:scale-95"
-        >
-          <Icon name="skip-previous" size={24} />
-        </button>
-
-        <button
-          onClick={onPlayPause}
-          className="glass-pill flex h-14 w-14 items-center justify-center rounded-full shadow-[0_6px_20px_rgba(0,0,0,0.15)] transition-all duration-200 hover:scale-105 active:scale-95"
-        >
-          <Icon name={is_playing ? "pause" : "play"} size={28} />
-        </button>
-
-        <button
-          onClick={onNext}
-          className="text-[#ffffffe8] transition-all duration-200 hover:scale-110 active:scale-95"
-        >
-          <Icon name="skip-next" size={24} />
-        </button>
-
-        <button
-          onClick={onRepeatToggle}
-          className={`transition-all duration-200 ${repeat_state !== "off" ? "text-glass-accent" : "text-[#ffffff50] hover:text-[#ffffffd0]"}`}
-        >
-          <Icon name={repeatIcon} size={18} />
-        </button>
-      </div>
-
-      {/* Volume */}
-      <div className="relative z-10 flex items-center gap-[10px] px-7 pb-5 pt-1">
-        <button
-          onClick={() => onVolumeChange(volume === 0 ? 50 : 0)}
-          className="text-[#ffffff60] transition-colors hover:text-[#ffffffd0]"
-        >
-          <Icon name={volume === 0 ? "volume-off" : "volume"} size={15} />
-        </button>
+      <div className="relative z-10 flex items-center gap-3 px-7 pt-3">
+        <span className="text-[10px] text-[#ffffff60]">{formatTime(currentMs)}</span>
         <div className="flex-1">
-          <ProgressBar value={volume} max={100} onChange={onVolumeChange} />
+          <ProgressBar value={currentMs} max={durationMs} onChange={onSeek} />
         </div>
+        <span className="text-[10px] text-[#ffffff60]">{formatTime(durationMs)}</span>
       </div>
+
+      <PlaybackControls
+        isPlaying={is_playing}
+        shuffleState={shuffle_state}
+        repeatState={repeat_state}
+        onPlayPause={onPlayPause}
+        onNext={onNext}
+        onPrevious={onPrevious}
+        onShuffleToggle={onShuffleToggle}
+        onRepeatToggle={onRepeatToggle}
+      />
+
+      <VolumeControl volume={volume} onVolumeChange={onVolumeChange} />
     </div>
   );
 }
