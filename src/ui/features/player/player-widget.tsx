@@ -44,36 +44,37 @@ export function PlayerWidget({
   return (
     <div className="flex h-full flex-col">
       {/* Album art + ambient glow */}
-      <div className="relative z-10 flex justify-center px-6 pt-1 pb-4">
-        <div className="relative">
+      <div className="relative z-10 px-6 pt-1 pb-4">
+        <div className="relative aspect-square w-full">
           <div className="album-glow" />
           {albumArt ? (
             <img
               src={albumArt}
               alt={item?.album.name}
-              className="relative h-[208px] w-[208px] rounded-[20px] object-cover shadow-[0_8px_40px_rgba(0,0,0,0.5)]"
+              className="relative h-full w-full rounded-[20px] object-cover shadow-[0_8px_40px_rgba(0,0,0,0.5)]"
               draggable={false}
             />
           ) : (
-            <div className="relative flex h-[208px] w-[208px] items-center justify-center rounded-[20px] bg-white/5">
+            <div className="relative flex h-full w-full items-center justify-center rounded-[20px] bg-white/5">
               <Icon name="spotify" size={48} className="text-white/20" />
             </div>
           )}
         </div>
       </div>
 
-      <TrackInfo
-        name={item?.name ?? "Sin reproducir"}
-        artists={artistNames}
-      />
+      <TrackInfo name={item?.name ?? "Sin reproducir"} artists={artistNames} />
 
       {/* Progress */}
-      <div className="relative z-10 flex items-center gap-3 px-7 pt-3">
-        <span className="text-[10px] text-[#ffffff60]">{formatTime(currentMs)}</span>
-        <div className="flex-1">
-          <ProgressBar value={currentMs} max={durationMs} onChange={onSeek} />
+      <div className="relative z-10 flex flex-col gap-1.5 px-7 py-2">
+        <ProgressBar value={currentMs} max={durationMs} onChange={onSeek} />
+        <div className="flex items-center justify-between">
+          <span className="text-[12px] text-[#ffffff60]">
+            {formatTime(currentMs)}
+          </span>
+          <span className="text-[12px] text-[#ffffff60]">
+            {formatTime(durationMs)}
+          </span>
         </div>
-        <span className="text-[10px] text-[#ffffff60]">{formatTime(durationMs)}</span>
       </div>
 
       <PlaybackControls

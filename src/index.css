@@ -15,7 +15,7 @@ body {
   width: 100%;
   overflow: hidden;
   background: transparent;
-  font-family: "Inter", sans-serif;
+  font-family: "Poppins", sans-serif;
   -webkit-font-smoothing: antialiased;
   user-select: none;
   color: var(--color-glass-text);

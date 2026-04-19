@@ -42,7 +42,7 @@ export function ProgressBar({ value, max, onChange }: ProgressBarProps) {
   return (
     <div
       ref={barRef}
-      className="group relative h-[3px] w-full cursor-pointer rounded-full bg-white/[0.08]"
+      className="group relative h-[5px] w-full cursor-pointer rounded-full bg-white/[0.08]"
       onMouseDown={handleMouseDown}
     >
       <div

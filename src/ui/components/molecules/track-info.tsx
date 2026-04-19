@@ -6,12 +6,10 @@ interface TrackInfoProps {
 export function TrackInfo({ name, artists }: TrackInfoProps) {
   return (
     <div className="relative z-10 px-7 pb-3 text-center">
-      <p className="truncate text-base font-semibold text-[#ffffffe8]">
+      <p className="truncate text-lg font-semibold text-[#ffffffe8]">
         {name}
       </p>
-      <p className="mt-0.5 truncate text-[13px] text-[#ffffffa0]">
-        {artists}
-      </p>
+      <p className="mt-0.5 truncate text-[13px] text-[#ffffffa0]">{artists}</p>
     </div>
   );
 }
