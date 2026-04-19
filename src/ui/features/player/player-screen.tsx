@@ -1,5 +1,7 @@
 import { useCallback } from "react";
 import { PlayerWidget } from "@/ui/features/player/player-widget";
+import { PlayerWidgetCompact } from "@/ui/features/player/player-widget-compact";
+import { useUiStore } from "@/core/store/ui.store";
 import {
   usePlaybackState,
   usePlayPause,
@@ -17,6 +19,7 @@ const REPEAT_CYCLE: Record<string, "off" | "track" | "context"> = {
 };
 
 export function PlayerScreen() {
+  const compactMode = useUiStore((s) => s.compactMode);
   const { data: playbackState, isLoading } = usePlaybackState();
   const playPause = usePlayPause();
   const skipNext = useSkipNext();
@@ -73,8 +76,10 @@ export function PlayerScreen() {
     );
   }
 
+  const Widget = compactMode ? PlayerWidgetCompact : PlayerWidget;
+
   return (
-    <PlayerWidget
+    <Widget
       playbackState={playbackState}
       onPlayPause={handlePlayPause}
       onNext={() => skipNext.mutate()}

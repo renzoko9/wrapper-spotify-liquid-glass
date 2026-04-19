@@ -46,7 +46,7 @@ export function App() {
         />
       )}
 
-      <div className="relative z-10 flex-1 py-4 overflow-hidden">
+      <div className="relative z-10 flex-1 py-4 px-2 overflow-hidden">
         {isAuthenticated ? (
           <PlayerScreen />
         ) : (

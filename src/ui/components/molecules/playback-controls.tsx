@@ -34,7 +34,7 @@ export function PlaybackControls({
 
       <button
         onClick={onPrevious}
-        className="cursor-pointer text-[#ffffffe8] transition-all duration-200 hover:scale-110 active:scale-95"
+        className="cursor-pointer text-[#ffffffe8] transition-all duration-200 hover:scale-110 active:scale-95 pt-1"
       >
         <Icon name="skip-previous" size={24} />
       </button>
@@ -48,7 +48,7 @@ export function PlaybackControls({
 
       <button
         onClick={onNext}
-        className="cursor-pointer text-[#ffffffe8] transition-all duration-200 hover:scale-110 active:scale-95"
+        className="cursor-pointer text-[#ffffffe8] transition-all duration-200 hover:scale-110 active:scale-95 pt-1"
       >
         <Icon name="skip-next" size={24} />
       </button>
