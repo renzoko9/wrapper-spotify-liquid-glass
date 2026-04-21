@@ -5,8 +5,9 @@ import { useUiStore } from "@/core/store/ui.store";
 import type { Window as TauriWindow } from "@tauri-apps/api/window";
 
 let tauriWindow: TauriWindow | null = null;
-let LogicalSizeCtor: typeof import("@tauri-apps/api/window").LogicalSize | null =
-  null;
+let LogicalSizeCtor:
+  | typeof import("@tauri-apps/api/window").LogicalSize
+  | null = null;
 
 import("@tauri-apps/api/window")
   .then(({ getCurrentWindow, LogicalSize }) => {
@@ -17,8 +18,8 @@ import("@tauri-apps/api/window")
     // Not in Tauri environment
   });
 
-const FULL_SIZE = { width: 380, height: 660 };
-const COMPACT_SIZE = { width: 360, height: 270 };
+const FULL_SIZE = { width: 380, height: 640 };
+const COMPACT_SIZE = { width: 360, height: 250 };
 
 export function TitleBar() {
   const compactMode = useUiStore((s) => s.compactMode);
@@ -34,7 +35,9 @@ export function TitleBar() {
     const next = !compactMode;
     const target = next ? COMPACT_SIZE : FULL_SIZE;
     if (tauriWindow && LogicalSizeCtor) {
-      await tauriWindow.setSize(new LogicalSizeCtor(target.width, target.height));
+      await tauriWindow.setSize(
+        new LogicalSizeCtor(target.width, target.height),
+      );
     }
   }, [compactMode, toggleCompactMode]);
 

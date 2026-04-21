@@ -22,8 +22,8 @@ const line = {
 
 const icons: Record<string, (size: number) => React.ReactNode> = {
   play: (size) => (
-    <svg width={size} height={size} viewBox="0 0 24 24" {...solid}>
-      <path d="M7 4v16l13 -8z" />
+    <svg width={size} height={size} viewBox="0 0 24 24" {...solid} strokeWidth={4}>
+      <path d="M8 6v12l10 -6z" />
     </svg>
   ),
   pause: (size) => (

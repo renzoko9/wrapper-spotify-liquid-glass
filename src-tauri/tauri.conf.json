@@ -15,7 +15,7 @@
       {
         "title": "Spotify Liquid Glass",
         "width": 380,
-        "height": 660,
+        "height": 640,
         "resizable": false,
         "decorations": false,
         "transparent": true,

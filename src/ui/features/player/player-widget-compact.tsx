@@ -57,7 +57,7 @@ export function PlayerWidgetCompact({
           <p className="truncate text-md font-semibold text-[#ffffffe8]">
             {item?.name ?? "Sin reproducir"}
           </p>
-          <p className="mt-0.5 truncate text-[11px] text-[#ffffffa0]">
+          <p className="mt-0.5 truncate text-[12px] text-[#ffffffa0]">
             {artistNames}
           </p>
         </div>
