@@ -9,7 +9,7 @@ export function usePlaybackState() {
   return useQuery({
     queryKey: queryKeys.playback.state,
     queryFn: () => SpotifyPlayerService.getPlaybackState(),
-    refetchInterval: 1000,
+    refetchInterval: 3000,
     enabled: isAuthenticated,
   });
 }

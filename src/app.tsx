@@ -11,6 +11,7 @@ export function App() {
   const setAuthenticated = useAuthStore((s) => s.setAuthenticated);
   const { data: playbackState } = usePlaybackState();
   const albumArt = playbackState?.item?.album.images[0]?.url;
+  const isGlass = isAuthenticated && !!playbackState;
   const [isHovering, setIsHovering] = useState(false);
   const [isPressing, setIsPressing] = useState(false);
   const showTitleBar = isHovering || isPressing;
@@ -53,27 +54,26 @@ export function App() {
 
   return (
     <div
-      className="group/window relative flex h-full w-full flex-col"
+      className={`group/window relative flex h-full w-full flex-col transition-colors duration-500 ${isGlass ? "" : "bg-[#111111]"}`}
       data-show={showTitleBar || undefined}
       onPointerEnter={() => setIsHovering(true)}
       onPointerLeave={() => setIsHovering(false)}
       onMouseDown={() => setIsPressing(true)}
     >
-      <div
-        className="absolute inset-x-0 top-0 z-20 -translate-y-full opacity-0 transition-all duration-300 ease-out group-data-[show]/window:translate-y-0 group-data-[show]/window:opacity-100"
-      >
-        <TitleBar />
-      </div>
-
-      {/* Album art blurred background — covers entire window */}
-      {albumArt && (
+      {/* Album art blurred background — only in glass mode */}
+      {isGlass && albumArt && (
         <div
           className="album-bg"
           style={{ backgroundImage: `url(${albumArt})` }}
         />
       )}
 
-      <div className="relative z-10 flex-1 pt-8 pb-4 px-2 overflow-hidden transition-[padding] duration-300 ease-out group-data-[show]/window:pt-12">
+      {/* Title bar — transparent, floats above content */}
+      <div className="absolute inset-x-0 top-0 z-20 -translate-y-full opacity-0 transition-all duration-300 ease-out group-data-[show]/window:translate-y-0 group-data-[show]/window:opacity-100">
+        <TitleBar />
+      </div>
+
+      <div className="relative z-10 flex-1 pb-4 px-2 overflow-hidden pt-10">
         {isAuthenticated ? (
           <PlayerScreen />
         ) : (
