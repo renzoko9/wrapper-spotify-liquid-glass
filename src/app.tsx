@@ -73,7 +73,7 @@ export function App() {
         <TitleBar />
       </div>
 
-      <div className="relative z-10 flex-1 pb-4 px-2 overflow-hidden pt-10">
+      <div className="relative z-10 flex-1 pb-4 px-3 overflow-hidden pt-10">
         {isAuthenticated ? (
           <PlayerScreen />
         ) : (
